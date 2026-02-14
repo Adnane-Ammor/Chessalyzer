@@ -1,0 +1,41 @@
+{
+  "manifest_version": 2,
+  "name": "Chessalyzer",
+  "version": "0.1",
+
+  "description": "Automatically analyzes your Chess.com matches on WintrChess",
+
+  "icons": {
+    "48": "icons/logo-48.png"
+  },
+
+  "content_scripts": [
+    {
+      "matches": ["*://*.chess.com/*", "*://wintrchess.com/*"],
+      "js": ["chessalyzer.js"]
+    }
+  ],
+
+  "permissions": [
+    "activeTab",
+    "tabs",
+    "storage"
+  ],
+
+  "browser_action": {
+    "default_icon": "icons/popup_icon-32.png",
+    "default_title": "Chessalyzer",
+    "default_popup": "popup/chess_popup.html"
+  },
+
+  "background": {
+    "scripts": ["background.js"]
+  },
+
+  "web_accessible_resources": [
+    "icons/popup_logo-48.png"
+    
+  ]
+
+
+}
